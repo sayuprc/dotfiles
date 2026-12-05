@@ -1,0 +1,9 @@
+# skills CLI でグローバルにインストールするスキルのソース
+# 1 行に 1 ソース (owner/repo または URL) を書く
+mattpocock/skills
+typesafe-ai/skills
+ayghri/i-have-adhd
+cloudflare/security-audit-skill
+DietrichGebert/ponytail
+sayuprc/rain-journal
+nanaism/yomiyasu

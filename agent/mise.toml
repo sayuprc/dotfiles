@@ -5,8 +5,8 @@ description = "AI Agent 関連のディレクトリを作成"
 run = """
 echo 'Create directories'
 mkdir -p "$HOME/.claude"
-mkdir -p "$HOME/.codex"
-mkdir -p "$HOME/.cursor"
+# mkdir -p "$HOME/.codex"
+# mkdir -p "$HOME/.cursor"
 """
 
 [tasks.link]
@@ -16,11 +16,20 @@ run = """
 echo 'Create symbolic links'
 ROOT="$PWD"
 [ ! -f "$HOME/.claude/CLAUDE.md" ] && ln -s "$ROOT/instructions.md" "$HOME/.claude/CLAUDE.md" || true
-[ ! -f "$HOME/.codex/AGENTS.md" ] && ln -s "$ROOT/instructions.md" "$HOME/.codex/AGENTS.md" || true
-[ ! -f "$HOME/.cursor/AGENTS.md" ] && ln -s "$ROOT/instructions.md" "$HOME/.cursor/AGENTS.md" || true
-[ ! -f "$HOME/apm.yml" ] && ln -s "$ROOT/apm.yml" "$HOME/apm.yml" || true
+# [ ! -f "$HOME/.codex/AGENTS.md" ] && ln -s "$ROOT/instructions.md" "$HOME/.codex/AGENTS.md" || true
+# [ ! -f "$HOME/.cursor/AGENTS.md" ] && ln -s "$ROOT/instructions.md" "$HOME/.cursor/AGENTS.md" || true
+"""
+
+[tasks.skills]
+description = "skills.txt のスキルを skills CLI でグローバルにインストール"
+run = """
+echo 'Install skills'
+# ソースごとに含まれる全スキルを Claude Code 向けに入れる
+for src in $(grep -v -e '^#' -e '^[[:space:]]*$' skills.txt); do
+  pnpm dlx skills add "$src" --global --agent claude-code --skill '*' --yes < /dev/null
+done
 """
 
 [tasks.all]
 description = "すべての AI Agent セットアップタスクを実行"
-depends = ["dir", "link"]
+depends = ["dir", "link", "skills"]
