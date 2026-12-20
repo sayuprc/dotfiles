@@ -1,0 +1,5 @@
+--@type LazyScope
+return {
+  "moonbit-community/moonbit.nvim",
+  opts = { lsp = {} },
+}
